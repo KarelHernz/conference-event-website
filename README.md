@@ -1,1 +1,1 @@
-# halloween-event-website
+# Halloween Event
