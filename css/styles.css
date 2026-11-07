@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  background: #f1a04d;
+  color: #000;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+strong {
+  font-weight: 700;
+}
+
+img {
+  border: 0;
+  max-width: 100%;
+  display: block;
+}
+
+/* Títulos */
+h1, h3, h4 {
+  margin: 2rem 0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #000;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5.52vw + 1rem, 115.36px);
+  line-height: 1.02em;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 2.16vw + 1rem, 54.88px);
+  line-height: 1.16em;
+}
+
+h4 {
+  font-size: clamp(1rem, 0.72vw + 1rem, 28.96px);
+  line-height: 1.22em;
+}
+
+/* Secções */
+.page-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 66vh;
+  background: #f1a04d;
+  color: #000;
+  padding: 6.6vmax 2rem;
+}
+
+.page-section.dark {
+  background: #33232c;
+  color: #fff;
+}
+
+.page-section.dark h1,
+.page-section.dark h3,
+.page-section.dark h4 {
+  color: #fff;
+}
+
+.content-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.content {
+  width: 100%;
+}
+
+/* Fundo da secção (cor + imagem) */
+.section-background {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.section-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-background-overlay {
+  position: absolute;
+  top: 0.2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: #33232c;
+  opacity: 0.15;
+}
+
+/* Layout responsivo do programa */
+.program-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .program-grid {
+    grid-template-columns: 1fr 3fr;
+    align-items: start;
+    gap: 4rem;
+  }
+}
