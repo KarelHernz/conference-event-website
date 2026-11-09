@@ -1,11 +1,50 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registos</title>
-</head>
-<body>
-    
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Registos</title>
+        <link rel="stylesheet" type="text/css" href="../css/tables.css">
+        <link rel="stylesheet" type="text/css" href="../css/styles.css">
+        <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+        <script src="../js/registos.js" defer></script>
+        
+    </head>
+    <body>
+        <div style="margin-top:50px; margin: 25px;">
+            <div>
+                <div style="margin-bottom: 20px; display: flex; justify-content: flex-end;">
+                    <button title="Sair" id="bttSair">
+                        <img src="../images/svg/exit.svg" alt="Sair" width="16" height="16">Sair
+                    </button>
+                    <button title="Exportar para Excel" id="bttExport">
+                        <img src="../images/svg/download.svg" alt="Exportar" width="16" height="16">Exportar
+                    </button>
+                </div>
+                <p id="txtTotalInscritos">Total de inscrições: 0</p>
+            </div>
+            <div style="place-items: center">
+                <table id="registosTable">
+                    <thead>
+                        <tr>
+                            <th>Número</th>
+                            <th>Primeiro Nome</th>
+                            <th>Último Nome</th>
+                            <th>Email</th>
+                            <th>Data de Registo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cell 1</td>
+                            <td>Cell 2</td>
+                            <td>Cell 3</td>
+                            <td>Cell 4</td>
+                            <td>Cell 5</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </body>
 </html>
