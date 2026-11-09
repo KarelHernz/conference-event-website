@@ -1,11 +1,60 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+
+    <title>Login - Organizador</title>
+
+    <link rel="stylesheet" href="../css/formulario.css">
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <script src="../js/login.js" defer></script>
 </head>
-<body>
-    
+
+<body style="display: grid; place-items: center; min-height: 100vh;">
+
+    <div class="card shadow shadow-large shadow-hover">
+
+        <h4>LOGIN</h4>
+
+        <p>Inicia sessão para consultar as inscrições do evento.</p>
+
+        <form id="loginForm" method="POST" action="/login">
+
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Introduz o teu username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Palavra-passe</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Introduz a tua palavra-passe"
+                    required
+                >
+            </div>
+
+            <button type="submit">Entrar</button>
+
+        </form>
+
+        <p>
+            <a href="../index.html">Voltar ao evento</a>
+        </p>
+
+    </div>
+
 </body>
 </html>
