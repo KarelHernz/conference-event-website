@@ -4,8 +4,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+
+    <link rel="stylesheet" href="../css/login.css">
+    <script src="../js/login.js" defer></script>
+
 </head>
+
 <body>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <h1>Área do Organizador</h1>
+
+            <p>Inicia sessão para consultar as inscrições do evento.</p>
+
+            <form id="loginForm" method="POST" action="/login">
+
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="organizador@email.com"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Palavra-passe</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Introduz a tua palavra-passe"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Entrar</button>
+
+            </form>
+
+            <a href="../index.html">Voltar ao evento</a>
+
+        </div>
+
+    </main>
     
 </body>
 </html>
