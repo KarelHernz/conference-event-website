@@ -1,61 +1,58 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Login - Organizador</title>
 
-    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/formulario.css">
+    <link rel="stylesheet" href="../css/style.css">
+
     <script src="../js/login.js" defer></script>
-
 </head>
 
-<body>
+<body style="display: grid; place-items: center; min-height: 100vh;">
 
-    <main class="login-container">
+    <div class="card shadow shadow-large shadow-hover">
 
-        <div class="login-card">
+        <h4>LOGIN</h4>
 
-            <h1>Login</h1>
+        <p>Inicia sessão para consultar as inscrições do evento.</p>
 
-            <p>Inicia sessão para consultar as inscrições do evento.</p>
+        <form id="loginForm" method="POST" action="/login">
 
-            <form id="loginForm" method="POST" action="/login">
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="organizador@email.com"
+                    required
+                >
+            </div>
 
-                <div class="input-group">
-                    <label for="email">E-mail</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="organizador@email.com"
-                        autocomplete="username"
-                        required
-                    >
-                </div>
+            <div class="input-group">
+                <label for="password">Palavra-passe</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Introduz a tua palavra-passe"
+                    required
+                >
+            </div>
 
-                <div class="input-group">
-                    <label for="password">Palavra-passe</label>
+            <button type="submit">Entrar</button>
 
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Introduz a tua palavra-passe"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
+        </form>
 
-                <button type="submit">Entrar</button>
-
-            </form>
-
+        <p>
             <a href="../index.html">Voltar ao evento</a>
+        </p>
 
-        </div>
+    </div>
 
-    </main>
-    
 </body>
 </html>
