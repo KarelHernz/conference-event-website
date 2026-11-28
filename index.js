@@ -1,9 +1,11 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js"
-import { getDatabase, get, ref, push, set} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js"
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+import {getDatabase, get, ref, push, set} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
 
+// Configuração do Firebase
 const app = initializeApp({
     databaseURL: "https://conference-event-4cbf9-default-rtdb.europe-west1.firebasedatabase.app/"
 });
+
 const db = getDatabase(app); 
 const refParticipantes = ref(db, "users/participantes"); //Referencia à chave participantes
 const refAdmin = ref(db, "users/admin"); //Referencia à chave admins
@@ -42,6 +44,32 @@ async function normalizar(referencia){
         return [];
     }
 }
+
+// Obter participantes
+async function getParticipantes() {
+    const snapshot = await get(refParticipantes);
+
+    if (!snapshot.exists()) {
+        return [];
+    }
+
+    const dados = snapshot.val();
+
+    return Object.entries(dados).map(([id, user]) => ({
+        id,
+        ...user
+    }));
+}
+
+// Obter administradores
+async function getAdmins() {
+    const snapshot = await get(refAdmin);
+
+    if (!snapshot.exists()) {
+        return [];
+    }
+}
+
 
 async function insertParticipante(firstName, lastName, email, dataRegisto){
     try{
