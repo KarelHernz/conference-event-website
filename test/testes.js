@@ -1,28 +1,34 @@
-import { ref, get} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
-import { db } from "../index.js";
+import { getParticipantes, getAdmins, insertParticipante} from "../index.js";
 
 //Obtem os dados da base de dados
-const users = await get(ref(db, "users"));
-
-const getUsers = document.getElementById("getUsers");
 const getEmailParticipantes = document.getElementById("getEmailParticipantes");
 const getEmailAdmin = document.getElementById("getEmailAdmin");
 
-//Formatação dos dados dos participantes
-const participantes = Object.entries(users.val())
-  .filter(([, user]) => user.type === "participante")
-  .map(([id, user]) => ({ id, ...user }));
+const listaParticipantes = await getParticipantes();
+const listaAdmins = await getAdmins();
 
-//Formatação dos dados dos admin 
-const admin = Object.entries(users.val())
-  .filter(([, user]) => user.type === "admin")
-  .map(([id, user]) => ({ id, ...user }));
+//Gets----------------------------------------------------
+if(listaParticipantes != null){
+    listaParticipantes.forEach(element => {
+    getEmailParticipantes.innerText+=element.email + "||"
+  });
+}
 
-//Testes
-getUsers.innerText += users.val() ? true : false;
+if(listaAdmins != null){
+    listaAdmins.forEach(element => {
+    getEmailAdmin.innerText+=element.email + "||"
+  });
+}
+//--------------------------------------------------------
 
-participantes.forEach(element => {
-    getEmailParticipantes.innerText+=element.email + "|"
+//Insert
+const email = document.getElementById("email");
+const firstName = document.getElementById("firstName");
+const lastName = document.getElementById("lastName");
+const bttInsert = document.getElementById("bttInsert");
+
+bttInsert.addEventListener("click", function () {
+  let dataRegisto = (new Date).toLocaleDateString("en-GB");
+  insertParticipante(firstName.value, lastName.value, email.value, dataRegisto);
 });
-
-getEmailAdmin.innerText += admin[0].email;
+//---------------------------------------------------------
