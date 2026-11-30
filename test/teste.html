@@ -13,14 +13,14 @@
         <dd><p id="getEmailAdmin">Emails admins:</p></dd>
         <dt>Insert</dt>
         <dd>
-            <form action="">
+            <form method="dialog">
                 Email<input type="email" id="email"><br>
-                Primeiro Nome<input type="text" id="firstName"><br>
-                Ultimo Nome<input type="text" id="lastName">
+                <p style="display: none;" id="error">Email já existe</p>
+                Primeiro Nome<input type="text" id="firstName" required><br>
+                Ultimo Nome<input type="text" id="lastName" required>
                 <button id="bttInsert">Inserir</button>
             </form>
         </dd>
-
     </dl>
     <script type="module" src="testes.js"></script>
 </body>
