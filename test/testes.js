@@ -1,4 +1,4 @@
-import { getParticipantes, getAdmins, insertParticipante} from "../index.js";
+import { getParticipantes, getAdmins, insertParticipante, validateEmail} from "../index.js";
 
 //Obtem os dados da base de dados
 const getEmailParticipantes = document.getElementById("getEmailParticipantes");
@@ -21,14 +21,24 @@ if(listaAdmins != null){
 }
 //--------------------------------------------------------
 
-//Insert
+//Insert--------------------------------------------------
 const email = document.getElementById("email");
+const error = document.getElementById("error");
 const firstName = document.getElementById("firstName");
 const lastName = document.getElementById("lastName");
 const bttInsert = document.getElementById("bttInsert");
 
 bttInsert.addEventListener("click", function () {
-  let dataRegisto = (new Date).toLocaleDateString("en-GB");
-  insertParticipante(firstName.value, lastName.value, email.value, dataRegisto);
+  if(firstName.value != "" && lastName.value != "" && email.value != ""){
+    //Validação do email para evitar emails duplicados na bd
+    if (validateEmail(email.value, listaParticipantes)){
+      error.style.display = 'block';
+    }
+    else{
+      error.style.display = 'none';
+      insertParticipante(firstName.value, lastName.value, email.value);
+      alert("Inscrição realizada com sucesso!");
+    }
+  }
 });
 //---------------------------------------------------------

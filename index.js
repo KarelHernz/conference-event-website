@@ -46,7 +46,7 @@ async function normalizar(referencia){
 }
 
 
-async function insertParticipante(firstName, lastName, email, dataRegisto){
+async function insertParticipante(firstName, lastName, email){
     try{
         const newId = push(refParticipantes); 
 
@@ -54,7 +54,7 @@ async function insertParticipante(firstName, lastName, email, dataRegisto){
                 firstName: firstName.trim(), 
                 lastName: lastName.trim(), 
                 email: email.toLowerCase(), 
-                dataRegisto
+                dataRegisto: (new Date).toLocaleDateString("pt-PT")
             });
 
         return newId.key;
@@ -70,7 +70,8 @@ async function insertAdmin(email, password){
 
         await set(newId, {
             email: email.toLowerCase(), 
-            password: password.trim()
+            password: password.trim(),
+            dataRegisto: (new Date).toLocaleDateString("pt-PT")
         });
 
         return newId.key;
@@ -80,4 +81,9 @@ async function insertAdmin(email, password){
     }
 }
 
-export {getParticipantes, getAdmins, insertParticipante, insertAdmin};
+//Função para verificar a existência de x email na base de dados e evitar emails duplicados
+function validateEmail(email, array) {
+    return array.some(element => element.email === email.trim().toLowerCase());
+}
+
+export {getParticipantes, getAdmins, insertParticipante, insertAdmin, validateEmail};
