@@ -45,31 +45,6 @@ async function normalizar(referencia){
     }
 }
 
-// Obter participantes
-async function getParticipantes() {
-    const snapshot = await get(refParticipantes);
-
-    if (!snapshot.exists()) {
-        return [];
-    }
-
-    const dados = snapshot.val();
-
-    return Object.entries(dados).map(([id, user]) => ({
-        id,
-        ...user
-    }));
-}
-
-// Obter administradores
-async function getAdmins() {
-    const snapshot = await get(refAdmin);
-
-    if (!snapshot.exists()) {
-        return [];
-    }
-}
-
 
 async function insertParticipante(firstName, lastName, email, dataRegisto){
     try{
