@@ -6,16 +6,15 @@
       <title>Registo</title>
       <link rel="stylesheet" type="text/css" href="../css/formulario.css">
       <link rel="stylesheet" type="text/css" href="../css/styles.css">
-      <script src="../js/formulario.js" defer></script>
   </head>
   <body style="display: grid; place-items: center; min-height: 100vh;">
       <div class="card shadow shadow-large shadow-hover">
         <div>
           <h4>REGISTO</h4>
           <p>Junta-te a nós no dia <strong>12 de março de 2027</strong>,
-              no <strong>Auditório Principal do Campus da Inovação, em Lisboa</strong>. 
+              no <strong>Auditório Principal do Campus da Inovação, em Lisboa</strong>.
               Garante o teu lugar e faz parte deste dia dedicado à tecnologia, inovação e partilha de conhecimento.</p>
-      </div>
+        </div>
         <div>
             <form method="POST" style="padding: 10px" source="email" name="form">
                 <div class="input-group">
@@ -29,10 +28,13 @@
                 <div class="input-group">
                   <label>E-mail</label>
                   <input type="email" placeholder="johndoe@gmail.com" name="email" id="txtEmail" required="">
+                  <p id="errorEmail" style="display: none;">Este e-mail já está registado.</p>
                 </div>
                 <button type="submit" id="bttRegisto">Registar</button>
             </form>
-          </div>
+        </div>
       </div>
+
+      <script type="module" src="../js/formulario.js"></script>
   </body>
 </html>
