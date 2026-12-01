@@ -1,5 +1,11 @@
 import { getParticipantes } from "../index.js";
 
+let logValue = localStorage.getItem('log');
+if (logValue != 'true') {
+    alert('Tens de iniciar sessão para consultar os registos.');
+    window.location.href = '../pages/login.html';
+}
+
 const txtTotalInscritos = document.getElementById("txtTotalInscritos");
 
 const tabela = document.getElementById("registosTable");
@@ -7,7 +13,8 @@ const tbody = tabela.querySelector("tbody");
 
 // Botão Sair
 document.getElementById("bttSair").addEventListener("click", function() {
-    document.location.href = "../pages/login.html";
+    localStorage.setItem('log', false);
+    window.location.href = '../pages/login.html';
 });
 
 // Botão Exportar
