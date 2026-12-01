@@ -7,6 +7,12 @@ const getEmailAdmin = document.getElementById("getEmailAdmin");
 const listaParticipantes = await getParticipantes();
 const listaAdmins = await getAdmins();
 
+let logValue = localStorage.getItem('log');
+if (logValue != 'true') {
+    alert('Não tem autorizações necessárias para aceder a esta página.');
+    window.location.href = '../pages/login.html';
+}
+
 //Gets----------------------------------------------------
 if(listaParticipantes != null){
     listaParticipantes.forEach(element => {
