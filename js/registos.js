@@ -20,8 +20,35 @@ document.getElementById("bttSair").addEventListener("click", function() {
 //Botão Exportar
 document.getElementById("bttExport").addEventListener("click", function() {
     const wb = XLSX.utils.table_to_book(tabela, {
-        sheet: "Registos"
+        sheet: "Registos",
+        raw: true
     });
+
+    const ws = wb.Sheets["Registos"];
+    const range = XLSX.utils.decode_range(ws["!ref"]);
+
+    //Encontra a coluna "Data de Registo" na primeira linha
+    let dateCol = -1;
+    for (let c = range.s.c; c <= range.e.c; c++) {
+        const headerCell = ws[XLSX.utils.encode_cell({ r: range.s.r, c })];
+        if (headerCell && String(headerCell.v).trim() === "Data de Registo") {
+        dateCol = c;
+        break;
+        }
+    }
+
+    //Garante que os valores ficam como texto exacto "DD/MM/AAAA" no ficheiro .xlsx
+    if (dateCol !== -1) {
+        for (let r = range.s.r + 1; r <= range.e.r; r++) {
+        const addr = XLSX.utils.encode_cell({ r, c: dateCol });
+        const cell = ws[addr];
+        if (cell && cell.v !== undefined && cell.v !== "") {
+            cell.t = "s";
+            cell.v = String(cell.v).trim();
+            delete cell.w;
+        }
+        }
+    }
 
     XLSX.writeFile(wb, "registos.xlsx", {
         compression: true
