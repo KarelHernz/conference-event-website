@@ -19,19 +19,24 @@
             <form method="POST" style="padding: 10px" source="email" name="form">
                 <div class="input-group">
                   <label>Primeiro Nome</label>
-                  <input type="text" placeholder="John" name="first_name" id="txtFirstName" required="">
+                  <input type="text" placeholder="John" name="first_name" id="txtFirstName" maxlength="100" required>
+                  <p id="errorFirstName" style="display: none; color: red;">Preencha este campo</p>
                 </div>
                 <div class="input-group">
                   <label>Último Nome</label>
-                  <input type="text" placeholder="Doe" name="last_name" id="txtLastName" required="">
+                  <input type="text" placeholder="Doe" name="last_name" id="txtLastName" maxlength="100" required>
+                  <p id="errorLastName" style="display: none; color: red;">Preencha este campo</p>
                 </div>
                 <div class="input-group">
                   <label>E-mail</label>
-                  <input type="email" placeholder="johndoe@gmail.com" name="email" id="txtEmail" required="">
-                  <p id="errorEmail" style="display: none;">Este e-mail já está registado.</p>
+                  <input type="email" placeholder="johndoe@gmail.com" name="email" id="txtEmail" maxlength="200" required>
+                  <p id="errorEmail" style="display: none; color: red;">Este e-mail já está registado</p>
                 </div>
                 <button type="submit" id="bttRegisto">Registar</button>
             </form>
+             <p>
+                <a href="../index.html">Voltar ao evento</a>
+            </p>
         </div>
       </div>
 

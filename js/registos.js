@@ -11,15 +11,14 @@ const txtTotalInscritos = document.getElementById("txtTotalInscritos");
 const tabela = document.getElementById("registosTable");
 const tbody = tabela.querySelector("tbody");
 
-// Botão Sair
+//Botão Sair
 document.getElementById("bttSair").addEventListener("click", function() {
     localStorage.setItem('log', false);
     window.location.href = '../pages/login.html';
 });
 
-// Botão Exportar
+//Botão Exportar
 document.getElementById("bttExport").addEventListener("click", function() {
-
     const wb = XLSX.utils.table_to_book(tabela, {
         sheet: "Registos"
     });
@@ -27,23 +26,17 @@ document.getElementById("bttExport").addEventListener("click", function() {
     XLSX.writeFile(wb, "registos.xlsx", {
         compression: true
     });
-
 });
 
-// Carregar participantes
+//Carregar registos de participantes
 async function carregarRegistos() {
-
     try {
-
         const participantes = await getParticipantes();
 
         tbody.innerHTML = "";
-
-        txtTotalInscritos.textContent =
-            `Total de inscrições: ${participantes.length}`;
+        txtTotalInscritos.textContent = `Total de inscrições: ${participantes.length}`;
 
         if (participantes.length === 0) {
-
             const linha = document.createElement("tr");
             const coluna = document.createElement("td");
 
@@ -57,38 +50,34 @@ async function carregarRegistos() {
         }
 
         participantes.forEach(function(participante) {
-
             const linha = document.createElement("tr");
 
-            // Primeiro Nome
+            //Primeiro Nome
             const primeiroNome = document.createElement("td");
             primeiroNome.textContent = participante.firstName;
-            // Último Nome
+            //Último Nome
             const ultimoNome = document.createElement("td");
             ultimoNome.textContent = participante.lastName;
-            // Email
+            //Email
             const email = document.createElement("td");
             email.textContent = participante.email;
-            // Data de Registo
+            //Data de Registo
             const data = document.createElement("td");
             data.textContent = participante.dataRegisto;
 
-            // Adicionar colunas
+            //Adicionar colunas
             linha.appendChild(primeiroNome);
             linha.appendChild(ultimoNome);
             linha.appendChild(email);
             linha.appendChild(data);
 
             tbody.appendChild(linha);
-
         });
 
     } catch (erro) {
-
         console.error("Erro ao carregar registos:", erro);
 
-        txtTotalInscritos.textContent =
-            "Não foi possível carregar as inscrições.";
+        txtTotalInscritos.textContent = "Não foi possível carregar as inscrições.";
 
         tbody.innerHTML = `
             <tr>
@@ -97,9 +86,7 @@ async function carregarRegistos() {
                 </td>
             </tr>
         `;
-
     }
-
 }
 
 carregarRegistos();

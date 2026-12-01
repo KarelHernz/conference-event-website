@@ -1,60 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="pt-PT">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login - Organizador</title>
+        <title>Login - Organizador</title>
+        <link rel="stylesheet" href="../css/formulario.css">
+        <link rel="stylesheet" href="../css/styles.css">
 
-    <link rel="stylesheet" href="../css/formulario.css">
-    <link rel="stylesheet" href="../css/styles.css">
+        <script type="module" src="../js/login.js" defer></script>
+    </head>
 
-    <script src="../js/login.js" defer></script>
-</head>
+    <body style="display: grid; place-items: center; min-height: 100vh;">
+        <div class="card shadow shadow-large shadow-hover">
+            <h4>LOGIN</h4>
+            <p>Iniciar sessão para consultar as inscrições do evento.</p>
 
-<body style="display: grid; place-items: center; min-height: 100vh;">
+            <form method="dialog">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="email" maxlength="200" placeholder="Introduz o teu email" required>
+                </div>
+                <div class="input-group">
+                    <label>Palavra-passe</label>
+                    <input type="password" id="password" maxlength="30" placeholder="Introduz a tua palavra-passe" required>
+                    <button type="button" id="bttMostrarPalavraPasse" style="background: none; border: none; width: 45px; height: 45px; position: absolute; right: 2px; bottom: 1px;">
+                        <img id="eye" src="../images/svg/open-eye.svg" alt="Mostrar palavra-passe">
+                    </button>
+                </div>
+                <button id="bttLogin">Entrar</button>
+            </form>
 
-    <div class="card shadow shadow-large shadow-hover">
-
-        <h4>LOGIN</h4>
-
-        <p>Inicia sessão para consultar as inscrições do evento.</p>
-
-        <form id="loginForm" method="POST" action="/login">
-
-            <div class="input-group">
-                <label for="username">Username</label>
-                <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    placeholder="Introduz o teu username"
-                    autocomplete="username"
-                    required
-                >
-            </div>
-
-            <div class="input-group">
-                <label for="password">Palavra-passe</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Introduz a tua palavra-passe"
-                    required
-                >
-            </div>
-
-            <button type="submit">Entrar</button>
-
-        </form>
-
-        <p>
-            <a href="../index.html">Voltar ao evento</a>
-        </p>
-
-    </div>
-
-</body>
+            <p><a href="../index.html">Voltar ao evento</a></p>
+        </div>
+    </body>
 </html>
