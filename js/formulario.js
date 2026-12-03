@@ -1,4 +1,4 @@
-import { getParticipantes, insertParticipante, validateEmail } from "../index.js";
+import { getParticipantes, insertParticipante, validateEmail } from "../database.js";
 
 // Obter os elementos do formulário
 const form = document.forms["form"];

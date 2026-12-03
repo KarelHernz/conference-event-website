@@ -1,7 +1,9 @@
-import { getParticipantes } from "../index.js";
+import { getParticipantes } from "../database.js";
+import { logout, isUserLoggedIn } from "../js/auth.js";
 
-let logValue = localStorage.getItem('log');
-if (logValue != 'true') {
+//Verifica se o utilizador está autenticado, 
+//caso contrário redireciona para a página de login
+if (!(await isUserLoggedIn())) {
     alert('Tens de iniciar sessão para consultar os registos.');
     window.location.href = '../pages/login.html';
 }
@@ -12,8 +14,8 @@ const tabela = document.getElementById("registosTable");
 const tbody = tabela.querySelector("tbody");
 
 //Botão Sair
-document.getElementById("bttSair").addEventListener("click", function() {
-    localStorage.setItem('log', false);
+document.getElementById("bttSair").addEventListener("click", async function() {
+    await logout();
     window.location.href = '../pages/login.html';
 });
 
