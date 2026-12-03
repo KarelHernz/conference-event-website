@@ -1,4 +1,4 @@
-import { getAdmins } from "../index.js";
+import { login } from "../js/auth.js";
 
 const email = document.getElementById("email")
 const password = document.getElementById("password");
@@ -25,16 +25,11 @@ bttLogin.addEventListener("click", async function() {
         return;
     }
 
-    const admins = await getAdmins();
-    const valido = admins.some(function(admin) {
-        return admin.email === email.value.trim().toLowerCase() && admin.password === password.value;
-    });
-
-    if (!valido) {
+    const loggedIn = await login(email.value.trim().toLowerCase(), password.value);
+    if (!loggedIn) {
         alert("Email ou palavra-passe incorretos!");
         return;
     }
 
-    localStorage.setItem('log', true);
     window.location.href = '../pages/consulta_registos.html';
 });

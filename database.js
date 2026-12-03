@@ -1,27 +1,23 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
 import {getDatabase, get, ref, push, set} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
+import {getAuth, createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
 
 // Configuração do Firebase
 const app = initializeApp({
-    databaseURL: "https://conference-event-4cbf9-default-rtdb.europe-west1.firebasedatabase.app/"
+    apiKey: "AIzaSyB6TgO2ICRUEygiEk4plGs01xGuZzlOWlo",
+    authDomain: "conference-event-4cbf9.firebaseapp.com",
+    databaseURL: "https://conference-event-4cbf9-default-rtdb.europe-west1.firebasedatabase.app"
 });
+const auth = getAuth(app);
 
 const db = getDatabase(app); 
 const refParticipantes = ref(db, "users/participantes"); //Referencia à chave participantes
 const refAdmin = ref(db, "users/admin"); //Referencia à chave admins
 
-async function getParticipantes(){
-    return normalizar(refParticipantes);
-}
-
-async function getAdmins(){
-    return normalizar(refAdmin);
-}
-
 //Formatação dos dados para um array de objetos com os seus ids
-async function normalizar(referencia){
+async function getParticipantes(){
     try{
-        const snapshot = await get(referencia);
+        const snapshot = await get(refParticipantes);
 
         //Se a referencia não existir retorna uma lista vazia
         if (!snapshot.exists()) {
@@ -44,7 +40,6 @@ async function normalizar(referencia){
         return [];
     }
 }
-
 
 async function insertParticipante(firstName, lastName, email){
     try{
@@ -73,6 +68,11 @@ async function insertAdmin(email, password){
             password: password.trim(),
             dataRegisto: (new Date).toLocaleDateString("pt-PT")
         });
+        await createUserWithEmailAndPassword(
+            auth,
+            emailInput.value.trim(),
+            passwordInput.value
+        );
 
         return newId.key;
     }catch(err){
@@ -86,4 +86,4 @@ function validateEmail(email, array) {
     return array.some(element => element.email === email.trim().toLowerCase());
 }
 
-export {getParticipantes, getAdmins, insertParticipante, insertAdmin, validateEmail};
+export {getParticipantes, insertParticipante, insertAdmin, validateEmail};
